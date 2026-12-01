@@ -68,6 +68,14 @@ def print_query(title, sql):
     for row in cur.fetchall():
         print(row)
 
+print_query("De 10 personerna med högst poäng", """
+    SELECT p.firstName, p.lastName, SUM(s.points) AS total
+    FROM persons p
+    JOIN scores s ON s.personID = p.id
+    GROUP BY p.id
+    ORDER BY total DESC
+    LIMIT 10
+""")
 
 
 conn.commit()
