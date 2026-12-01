@@ -31,3 +31,11 @@ def handle_message(message: dict) -> None:
     incoming_queue.put(f"{name}: {text}\n")
 
 
+def stream_handler(incoming_data) -> None:
+    if incoming_data.event_type == "put":
+        if incoming_data.path == "/":
+            if incoming_data.data:
+                for _,message in incoming_data.data.items():
+                    handle_message(message)
+    else:
+        handle_message(incoming_data.data)
