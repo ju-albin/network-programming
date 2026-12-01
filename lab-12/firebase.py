@@ -1,3 +1,5 @@
+import queue
+
 import firebase_admin
 from firebase_admin import credentials, db
 
@@ -7,10 +9,25 @@ firebase_admin.initialize_app(cred, {
 })
 
 # 3. Hämta en referens till roten i databasen
-ref = db.reference("/")
+messages_ref = db.reference("/messages")
+
+incoming_queue: queue.Queue = queue.Queue()
+
+messages_stream = None
 
 def send_message(name: str, text: str) -> None:
     if not name.strip() or not text.strip():
         return
-    ref.push({"name": name.strip(), "text": text.strip()})
+    messages_ref.push({"name": name.strip(), "text": text.strip()})
+
+
+def handle_message(message: dict) -> None:
+    if not isinstance(message, dict):
+        return
+
+    name = message.get("name", "Anonymous")
+    text = message.get("text", "")
+
+    incoming_queue.put(f"{name}: {text}\n")
+
 
