@@ -77,6 +77,13 @@ print_query("De 10 personerna med högst poäng", """
     LIMIT 10
 """)
 
+print_query("De 10 svåraste uppgifterna", """
+    SELECT taskNumber, SUM(points) AS total
+    FROM scores
+    GROUP BY taskNumber
+    ORDER BY total ASC
+    LIMIT 10
+""")
 
 conn.commit()
 conn.close()
