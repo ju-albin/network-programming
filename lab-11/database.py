@@ -4,6 +4,9 @@ conn = sqlite3.connect("database.db")
 cur = conn.cursor()
 
 cur.executescript("""
+DROP TABLE IF EXISTS scores;
+DROP TABLE IF EXISTS persons;
+
 CREATE TABLE IF NOT EXISTS persons (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     firstName TEXT NOT NULL,
