@@ -30,3 +30,5 @@ with open("score2.txt", "r") as f:
         lastName = parts[3]
         score = int(parts[4])
 
+conn.commit()
+conn.close()
