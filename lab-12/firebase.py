@@ -38,8 +38,8 @@ def stream_handler(incoming_data) -> None:
             if incoming_data.data:
                 for _,message in incoming_data.data.items():
                     handle_message(message)
-    else:
-        handle_message(incoming_data.data)
+        else:
+            handle_message(incoming_data.data)
 
 
 def poll_queue(root: tk.Tk, chat_area: scrolledtext.ScrolledText) -> None:
