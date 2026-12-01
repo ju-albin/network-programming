@@ -30,5 +30,28 @@ with open("score2.txt", "r") as f:
         lastName = parts[3]
         score = int(parts[4])
 
+        cur.execute(
+            "SELECT id FROM persons WHERE firstName=? AND lastName=?",
+            (firstName,lastName)
+        )
+        row = cur.fetchone()
+
+        if row is None:
+            cur.execute(
+                "INSERT INTO persons(firstName, lastName) VALUES(?,?)",
+                (firstName,lastName)
+            )
+            person_id = cur.lastrowid
+        else:
+            person_id = row[0]
+
+        cur.execute(
+            "INSERT INTO scores(taskNumber, points, personID) VALUES(?,?,?)",
+            (task,score,person_id)
+        )
+
+
+        
+
 conn.commit()
 conn.close()
