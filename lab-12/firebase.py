@@ -9,3 +9,8 @@ firebase_admin.initialize_app(cred, {
 # 3. Hämta en referens till roten i databasen
 ref = db.reference("/")
 
+def send_message(name: str, text: str) -> None:
+    if not name.strip() or not text.strip():
+        return
+    ref.push({"name": name.strip(), "text": text.strip()})
+
