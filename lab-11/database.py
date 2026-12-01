@@ -50,6 +50,13 @@ with open("score2.txt", "r") as f:
             (task,score,person_id)
         )
 
+svar = input("\nVisa tabellerna? (j/n): ")
+
+if svar.lower() == "j":
+    cur.execute("SELECT COUNT(*) FROM persons")
+    print("Personer: ", cur.fetchone()[0])
+    cur.execute("SELECT COUNT(*) FROM scores")
+    print("Poängrader: ", cur.fetchone()[0])
 
         
 
