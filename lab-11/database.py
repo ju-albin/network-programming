@@ -24,4 +24,9 @@ with open("score2.txt", "r") as f:
         if not line:  # hoppa över tomma rader
             continue
 
+        parts = line.split(" ")
+        task = int(parts[1])
+        firstName = parts[2]
+        lastName = parts[3]
+        score = int(parts[4])
 
