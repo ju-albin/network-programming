@@ -40,3 +40,17 @@ def stream_handler(incoming_data) -> None:
                     handle_message(message)
     else:
         handle_message(incoming_data.data)
+
+
+def poll_queue(root: tk.Tk, chat_area: scrolledtext.ScrolledText) -> None:
+    while not incoming_queue.empty():
+        line = incoming_queue.get_nowait()
+
+        chat_area.configure(state="normal")
+        chat_area.insert(tk.END, line)
+        chat_area.see(tk.END)
+        chat_area.configure(state="disabled")
+
+    root.after(100, lambda: poll_queue(root, chat_area))
+
+def main() -> None:
