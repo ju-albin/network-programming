@@ -61,7 +61,14 @@ if svar.lower() == "j":
     cur.execute("SELECT COUNT(*) FROM scores")
     print("Poängrader: ", cur.fetchone()[0])
 
-        
+
+def print_query(title, sql):
+    print(f"\n{title}:")
+    cur.execute(sql)
+    for row in cur.fetchall():
+        print(row)
+
+
 
 conn.commit()
 conn.close()
