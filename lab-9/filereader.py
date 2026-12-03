@@ -62,4 +62,31 @@ min_bytes = (len(byteArr) * h) / 8
 print(f"Entropi: {h:.4f} bitar/symbol")
 print(f"Minsta teoretiska storlek (minneslös källa): {min_bytes:.2f} bytes")
 
-0
+
+
+# 9.2.3 Blanda kopian och kontrollera att orginalet är oförändrat
+theCopy = byteArr.copy()
+random.shuffle(theCopy)
+print("Är byteArr förändrad?", byteArr != theCopy)
+
+
+
+# 9.2.4 Komprimera med zlib
+copy_code = zlib.compress(theCopy)
+orig_code = zlib.decompress(byteArr)
+
+bps_copy = (len(copy_code) * 8) / len(theCopy)
+bps_orig = (len(orig_code) * 8) / len(byteArr)
+
+print(
+    f"theCopy komprimerad: {len(copy_code)} bytes ({len(copy_code)*8} bitar) ->"
+    f" {bps_copy:.4f} bitar/symbol"
+)
+print(
+    f"byteArr komprimerad: {len(orig_code)} bytes ({len(orig_code)*8} bitar) ->"
+    f" {bps_orig:.4f} bitar/symbol"
+)
+print(
+    f"Jämförelse (bitar/symbol): entropi={h:.4f}, theCopy={bps_copy:.4f},"
+    f" byteArr={bps_orig:.4f}\n"
+)
