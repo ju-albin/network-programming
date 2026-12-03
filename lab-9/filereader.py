@@ -38,11 +38,13 @@ with open("exempeltext.txt", "r", encoding="LATIN-1" ) as reader:
     txt = reader.read()
     byteArr = bytearray(txt, "utf-8")
 
+    print("exempeltext.txt")
     print(f"Length before conversion: {len(txt)} \n"
           f"Length after conversion: {len(byteArr)} \n")
 
 
 # 9.2.2
+# Calculate how many times each byte value (0-255) appears in the data
 def makeHisto(byteArr):
     histo = [0] * 256
     for byte in byteArr:
@@ -52,6 +54,8 @@ def makeHisto(byteArr):
 histo = makeHisto(byteArr)
 print(histo)
 
+
+# Calculate the probability of a byte value appearing
 def makeProb(histo):
     total = sum(histo)
     if total == 0:
@@ -61,6 +65,8 @@ def makeProb(histo):
 prob = makeProb(histo)
 print(prob)
 
+
+# Shannons entropi (bits per symbol)
 def entropi(prob):
     h = 0.0
     for p in prob:
@@ -73,7 +79,7 @@ h = entropi(prob) # bits per symbol
 min_bytes = (len(byteArr) * h) / 8 # Antal * bits per symbol / 8 (för att göra om till byte)
 
 print("Entropi: ", h)
-print("Minsta teoretiska storlek: ", min_bytes) #
+print("Minsta teoretiska storlek: ", min_bytes)
 
 
 # 9.2.3
@@ -81,6 +87,7 @@ theCopy = byteArr.copy()
 random.shuffle(theCopy)
 
 print("Är orginalet oförändrat? ", byteArr != theCopy)
+
 
 # 9.2.4
 code = (zlib.compress(theCopy))
