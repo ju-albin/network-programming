@@ -10,7 +10,12 @@ print(re.findall(patternTask1, mtxt))
 
 
 # TASK 2
-
+patternTask2 = r"(?<![@\w])(\w+(?:\.\w+)*@\w+(?:\.\w+)+)"
+# (?<![@\w]) = Kolla att tecknet före inte är @ eller \w
+# (...) = Fångande grupp runt hela e-posten
+# \w+(?:\.\w+)* = word character följt av 0-N st .nohre liknande kombinationer
+# @\w+(?:\.\w+)+ = @ följt av word character och minst en . och word character ( .com )
+print(re.findall(patternTask2, mtxt))
 
 
 # TASK 3
