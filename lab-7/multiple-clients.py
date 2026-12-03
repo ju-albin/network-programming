@@ -4,51 +4,50 @@ import select
 HOST = "localhost"
 PORT = 12345
 
-sockL = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sockL.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-sockL.bind((HOST, PORT))
-sockL.listen(5)
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server_socket.bind((HOST, PORT))
+server_socket.listen(5)
 
-listOfSockets = [sockL]
+sockets = [server_socket]
 
-print (f"Server listening on {HOST}:{PORT}")
+print(f"Server listening on {HOST}:{PORT}")
 
 while True:
-
     ready, _, _ = select.select(
-        listOfSockets,
+        sockets,
         [],
         []
     )
 
-    sock = ready[0]
+    ready_socket = ready[0]
 
-    if sock == sockL:
-        sockClient, addr = sockL.accept()
-        listOfSockets.append(sockClient)
+    if ready_socket == server_socket:
+        client_socket, addr = server_socket.accept()
+        sockets.append(client_socket)
         print(f"Connection from {addr} established.")
-        
+
         ip, port = addr
         message = f"[{ip}:{port}] (connected)"
-        for s in listOfSockets:
-            if s != sockL and s != sockClient:
+        for s in sockets:
+            if s != server_socket and s != client_socket:
                 s.sendall(message.encode())
-                
+
     else:
-        data = sock.recv(2048)
+        data = ready_socket.recv(2048)
         if not data:
-            ip, port = sock.getpeername()
+            ip, port = ready_socket.getpeername()
             message = f"[{ip}:{port}] (disconnected)"
-            for s in listOfSockets:
-                if s != sockL and s != sock:
+            for s in sockets:
+                if s != server_socket and s != ready_socket:
                     s.sendall(message.encode())
-            print(f"Connection from {sock.getpeername()} closed.")
-            listOfSockets.remove(sock)
-            sock.close()
+            print(f"Connection from {ready_socket.getpeername()} closed.")
+            sockets.remove(ready_socket)
+            ready_socket.close()
         else:
-            ip, port = sock.getpeername()
-            
+            ip, port = ready_socket.getpeername()
+
             message = f"[{ip}:{port}] {data.decode('UTF-8')}"
-            for s in listOfSockets:
-                if s != sockL:
+            for s in sockets:
+                if s != server_socket:
                     s.sendall(message.encode())
