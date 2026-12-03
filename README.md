@@ -15,9 +15,9 @@
 - [ ] Lab 09A
 - [ ] Lab 09B
 - [x] Lab 10
-- [ ] Lab 11
+- [x] Lab 11
 - [ ] Lab 11A
-- [ ] Lab 12
+- [x] Lab 12
 
 ## Progress
 
