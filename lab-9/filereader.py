@@ -1,3 +1,4 @@
+import base64
 import math
 import random
 import zlib
@@ -24,7 +25,7 @@ textToByteArray("ÅÄÖ", "utf-8")
 
 
 
-# 9.2.1
+# 9.2.1 Läs fil och konvertera
 with open("exempeltext.txt", "r", encoding="LATIN-1") as f:
     txt = f.read()
 
@@ -73,7 +74,7 @@ print("Är byteArr förändrad?", byteArr != theCopy)
 
 # 9.2.4 Komprimera med zlib
 copy_code = zlib.compress(theCopy)
-orig_code = zlib.decompress(byteArr)
+orig_code = zlib.compress(byteArr)
 
 bps_copy = (len(copy_code) * 8) / len(theCopy)
 bps_orig = (len(orig_code) * 8) / len(byteArr)
