@@ -19,3 +19,22 @@ print(re.findall(patternTask2, mtxt))
 
 
 # TASK 3
+# Ska ge: 10.30, 11:00, 14:30, 15:00, 20.00, 03:40, 04:05
+patternTask3 = (r'<td class="svtTablaTime">\s*(\d+\.\d+)\s*</td>'
+                # <td class="svtTablaTime">\s* = matcha start taggen exakt följt av att hoppa över whitespaces
+                # (\d+\.\d+)\s*</td> = Fångande grupp som fångar klockslag följt av att hoppa över whitespaces och closing tag
+                r'.*?<h4[^>]*>\s*(.*?)\s*</h4>'
+                # .*?<h4[^>]*> = Lat repetition av valfria tecken tills vi hittar starttag 
+                # \s*(.*?)\s*</h4> = Lat fångande grupp omgiven av whitespaces tills vi hittar closing tag
+                r'.*?<p[^>]*>\s*(.*?)\s*</p>')
+                # .*?<p[^>]*> = Lat repetition av valfria tecken tills vi hittar starttag
+                # \s*(.*?)\s*</p> = Lat fångande grupp omgiven av whitespaces tills vi hittar closing tag
+
+with open("tabla.html", encoding="utf-8") as f:
+  html = f.read()
+
+for tid,titel,beskrivning in re.findall(patternTask3, html, re.DOTALL):
+    if titel == "Simpsons":
+        print(f"{tid} | {titel}")
+        print(beskrivning)
+        print(" - " * 40)
