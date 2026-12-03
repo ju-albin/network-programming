@@ -90,3 +90,16 @@ print(
     f"Jämförelse (bitar/symbol): entropi={h:.4f}, theCopy={bps_copy:.4f},"
     f" byteArr={bps_orig:.4f}\n"
 )
+
+
+
+# 9.2.5 Repetitivt test
+t1 = """I hope this lab never ends because
+it is so incredibly thrilling!"""
+t10 = 10 * t1
+
+t1_comp = zlib.compress(t1.encode("utf-8"))
+t10_comp = zlib.compress(t10.encode("utf-8"))
+
+print(f"t1:  {len(t1.encode('utf-8'))} bytes -> {len(t1_comp)} bytes")
+print(f"t10: {len(t10.encode('utf-8'))} bytes -> {len(t10_comp)} bytes")
